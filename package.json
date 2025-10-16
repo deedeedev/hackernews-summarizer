@@ -1,0 +1,21 @@
+{
+  "name": "syntax-hn-summarizer",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy --minify",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "reset-cache": "wrangler kv key list --namespace-id=2f8505346bad4dbcacbff318649ad3b0 > PURGE.json && wrangler kv bulk delete --force --namespace-id=2f8505346bad4dbcacbff318649ad3b0 PURGE.json && rm PURGE.json"
+  },
+  "dependencies": {
+    "@extractus/feed-extractor": "^7.1.7",
+    "@mozilla/readability": "^0.6.0",
+    "dompurify": "^3.2.6",
+    "hono": "^4.9.6",
+    "linkedom": "^0.18.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "wrangler": "^4.4.0"
+  }
+}
